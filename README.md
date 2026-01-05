@@ -9,9 +9,8 @@ It manages customers, payments, invoices, and transactions, designed with **Hexa
 1. [Architecture](#-architecture)  
 2. [Tech Stack](#-tech-stack)  
 3. [Database & External Integrations](#-database--external-integrations)  
-4. [Deployment & CI/CD](#-deployment--cicd)  
-5. [Project Structure](#-project-structure)  
-6. [How to Run](#-how-to-run)  
+4. [Project Structure](#-project-structure)  
+5. [How to Run](#-how-to-run)  
 
 ---
 
@@ -50,48 +49,6 @@ This ensures that breaking changes can be introduced without affecting existing 
 - **API Docs**: Swagger at `/api/docs`.  
 
 ---
-
-## 🚀 Deployment & CI/CD
-
-- **Deployment**: Dockerized and deployed to Railway.  
-- **CI/CD**: GitHub Actions with steps:
-  1. Install dependencies (`bun install`).  
-  2. Run lint & tests (`bun run lint`, `bun run test`).  
-  3. Build (`bun run build`).  
-  4. Deploy to Railway.  
-
-Example GitHub Action workflow (`.github/workflows/ci.yml`):
-
-```yaml
-name: CI/CD
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v1
-
-      - name: Install dependencies
-        run: bun install
-
-      - name: Lint
-        run: bun run lint
-
-      - name: Test
-        run: bun run test
-
-      - name: Build
-        run: bun run build
 
 # ▶ How to Run
 
