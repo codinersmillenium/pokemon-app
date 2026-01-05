@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pokemons {
+  id               Int               @id
+  name             String
+  base_experience  Int
+  weight           Int
+  image_path       String
+  createdAt        DateTime          @default(now())
+  PokemonsAbilites PokemonsAbilites?
+}
+
+model Abilities {
+  id               Int               @id
+  name             String            @unique
+  PokemonsAbilites PokemonsAbilites?
+}
+
+model PokemonsAbilites {
+  pokemon_id   Int       @unique
+  abilities_id Int       @unique
+  pokemon      Pokemons  @relation(fields: [pokemon_id], references: [id], onDelete: Cascade)
+  abilities    Abilities @relation(fields: [abilities_id], references: [id], onDelete: Cascade)
+}
