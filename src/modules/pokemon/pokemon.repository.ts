@@ -28,15 +28,27 @@ export class PokemonRepository {
 
   // find by id
   async findById(id: number): Promise<any> {
+    
     const result: any = await this.prisma.pokemons.findUnique({
-      where: { id }
+      where: { id },
+      include: {
+        PokemonsAbilites: {
+          include: {
+            abilities: true
+          }
+        },
+      },
     });
     return result; 
   }
 
   // find all pokemon
   async findAll(): Promise<any[]> {
-    const result: any[] = await this.prisma.pokemons.findMany();
+    const result: any[] = await this.prisma.pokemons.findMany({
+      orderBy: {
+        weight: 'desc',
+      },
+    });
     return result;
   }
 }

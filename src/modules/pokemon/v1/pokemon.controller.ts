@@ -8,7 +8,7 @@ import { join } from 'path';
 
 @ApiTags('pokemon (v1)')
 @Controller({
-  path: 'Pokemon',
+  path: 'pokemon',
   version: '1',
 })
 export class PokemonControllerV1 {
@@ -25,7 +25,7 @@ export class PokemonControllerV1 {
     }
     const filename = data.name + ".png";
     const destination = join(process.cwd(), 'public', filename);
-    const url = process.env.APP_HOST + ":" +  process.env.APP_PORT + "/public/" + filename;
+    const url = process.env.APP_HOST + ":" +  process.env.APP_PORT + "/" + filename;
     await downloadFile(data.sprites.other['official-artwork'].front_default, destination);
     var _dataPokemons: any = {
       id: data.order,

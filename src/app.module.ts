@@ -15,6 +15,7 @@ import { PokemonModule } from './modules/pokemon/pokemon.module';
   imports: [
     ServeStaticModule.forRoot({
       rootPath: join('public'),
+      exclude: ['/api/{*test}'],
       serveStaticOptions: {
         fallthrough: false,
       },

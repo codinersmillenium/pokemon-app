@@ -8,24 +8,25 @@ datasource db {
 }
 
 model Pokemons {
-  id               Int               @id
+  id               Int                @id
   name             String
   base_experience  Int
   weight           Int
   image_path       String
-  createdAt        DateTime          @default(now())
-  PokemonsAbilites PokemonsAbilites?
+  createdAt        DateTime           @default(now())
+  PokemonsAbilites PokemonsAbilites[]
 }
 
 model Abilities {
-  id               Int               @id
-  name             String            @unique
-  PokemonsAbilites PokemonsAbilites?
+  id               Int                @id
+  name             String             @unique
+  PokemonsAbilites PokemonsAbilites[]
 }
 
 model PokemonsAbilites {
-  pokemon_id   Int       @unique
-  abilities_id Int       @unique
-  pokemon      Pokemons  @relation(fields: [pokemon_id], references: [id], onDelete: Cascade)
-  abilities    Abilities @relation(fields: [abilities_id], references: [id], onDelete: Cascade)
+  id           Int       @id @default(autoincrement())
+  pokemon_id   Int
+  abilities_id Int
+  pokemon      Pokemons  @relation(fields: [pokemon_id], references: [id])
+  abilities    Abilities @relation(fields: [abilities_id], references: [id])
 }
